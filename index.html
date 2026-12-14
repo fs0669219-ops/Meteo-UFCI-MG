@@ -4,131 +4,195 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#07111f">
+  <meta name="theme-color" content="#081321">
   <title>METEO-UFCI-MG | Estação Meteorológica</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
 <div class="app">
 
   <aside class="sidebar">
     <div class="brand">
-      <div class="brand-icon">🌦️</div>
+      <div class="brand-icon">🌦</div>
       <div>
-        <h2>METEO-UFCI-MG</h2>
-        <small>Estação meteorológica</small>
+        <h2>METEO<span>-UFCI-MG</span></h2>
+        <small>ESTAÇÃO METEOROLÓGICA</small>
       </div>
     </div>
 
+    <div class="nav-label">MENU PRINCIPAL</div>
     <nav class="nav">
-      <button class="active" data-page="inicio">⌂ Visão geral</button>
-      <button data-page="graficos">▥ Gráficos</button>
-      <button data-page="historico">◷ Histórico</button>
-      <button data-page="alertas">♧ Alertas</button>
+      <button class="active" data-page="inicio"><span>⌂</span> Visão geral</button>
+      <button data-page="graficos"><span>▥</span> Gráficos</button>
+      <button data-page="historico"><span>◷</span> Histórico</button>
+      <button data-page="alertas"><span>♧</span> Alertas</button>
     </nav>
 
-    <div class="muted">Projeto de monitoramento meteorológico</div>
+    <div class="sidebar-bottom">
+      <div class="station-status">
+        <span class="status-dot"></span>
+        <div>
+          <strong>Estação em preparação</strong>
+          <small>Sensores não conectados</small>
+        </div>
+      </div>
+      <p>Projeto de monitoramento meteorológico</p>
+      <small>METEO-UFCI-MG · 2026</small>
+    </div>
   </aside>
 
   <main class="main">
-
     <header class="topbar">
       <div>
+        <div class="eyebrow">PAINEL METEOROLÓGICO</div>
         <h1 id="page-title">Visão geral</h1>
-        <p>Monitoramento meteorológico METEO-UFCI-MG</p>
+        <p>Acompanhe as condições meteorológicas da estação.</p>
       </div>
-      <span class="demo">● MODO DEMONSTRAÇÃO</span>
+      <div class="demo"><span></span> MODO DEMONSTRAÇÃO</div>
     </header>
 
     <section id="inicio" class="page">
 
-      <h2 class="section-title">Condições meteorológicas</h2>
+      <div class="welcome-row">
+        <div>
+          <div class="eyebrow">RESUMO DO TEMPO</div>
+          <h2>Condições atuais</h2>
+        </div>
+        <div class="date-chip">📍 Área da estação · UFCI-MG</div>
+      </div>
+
+      <article class="weather-hero">
+        <div class="hero-content">
+          <div class="hero-tag"><span></span> CLIMA ILUSTRATIVO</div>
+          <p class="hero-location">Condição meteorológica</p>
+          <div class="hero-main">
+            <div class="hero-temp">24<span>°C</span></div>
+            <div class="hero-icon">🌤️</div>
+          </div>
+          <h3>Parcialmente nublado</h3>
+          <p class="hero-description">Um exemplo visual de como os dados da estação poderão aparecer.</p>
+          <div class="hero-details">
+            <div><span>↑</span> Máx. <strong>28°</strong></div>
+            <div><span>↓</span> Mín. <strong>18°</strong></div>
+            <div>💧 Umidade <strong>58%</strong></div>
+          </div>
+        </div>
+        <div class="hero-decoration"></div>
+      </article>
+
+      <div class="section-heading">
+        <div>
+          <h2>Indicadores meteorológicos</h2>
+          <p>Valores de demonstração</p>
+        </div>
+        <span class="live-label"><i></i> SIMULAÇÃO</span>
+      </div>
 
       <div class="metrics">
-
-        <article class="card">
+        <article class="card metric-card">
           <div class="metric-top">
             <span class="metric-label">Temperatura</span>
-            <span class="metric-icon">🌡️</span>
+            <span class="metric-icon blue">🌡</span>
           </div>
-          <div class="metric-value">24,5<span class="metric-unit"> °C</span></div>
-          <div class="metric-note">● Dado demonstrativo</div>
+          <div class="metric-value">24,5<span>°C</span></div>
+          <div class="metric-note">Temperatura do ar</div>
         </article>
 
-        <article class="card">
+        <article class="card metric-card">
           <div class="metric-top">
-            <span class="metric-label">Umidade</span>
-            <span class="metric-icon">💧</span>
+            <span class="metric-label">Umidade do ar</span>
+            <span class="metric-icon cyan">💧</span>
           </div>
-          <div class="metric-value">58<span class="metric-unit"> %</span></div>
-          <div class="metric-note">● Dado demonstrativo</div>
+          <div class="metric-value">58<span>%</span></div>
+          <div class="metric-note">Umidade relativa</div>
         </article>
 
-        <article class="card">
+        <article class="card metric-card">
           <div class="metric-top">
-            <span class="metric-label">Pressão</span>
-            <span class="metric-icon">◉</span>
+            <span class="metric-label">Pressão atmosférica</span>
+            <span class="metric-icon purple">◉</span>
           </div>
-          <div class="metric-value">920<span class="metric-unit"> hPa</span></div>
-          <div class="metric-note">● Dado demonstrativo</div>
+          <div class="metric-value">920<span>hPa</span></div>
+          <div class="metric-note">Pressão do ambiente</div>
         </article>
 
-        <article class="card">
+        <article class="card metric-card">
           <div class="metric-top">
             <span class="metric-label">Velocidade do vento</span>
-            <span class="metric-icon">💨</span>
+            <span class="metric-icon orange">💨</span>
           </div>
-          <div class="metric-value">12<span class="metric-unit"> km/h</span></div>
-          <div class="metric-note">● Dado demonstrativo</div>
+          <div class="metric-value">12<span>km/h</span></div>
+          <div class="metric-note">Velocidade ilustrativa</div>
         </article>
-
       </div>
 
       <div class="content-grid">
-
-        <article class="card">
+        <article class="card chart-card">
           <div class="chart-header">
             <div>
               <h3>Variação meteorológica</h3>
-              <p class="muted">Dados fictícios para demonstração</p>
+              <p>Histórico ilustrativo das medições</p>
             </div>
-
             <div class="chart-buttons">
               <button class="active" data-chart="temp">Temp.</button>
               <button data-chart="humidity">Umidade</button>
               <button data-chart="wind">Vento</button>
             </div>
           </div>
-
           <div class="chart-area">
             <canvas id="weather-chart"></canvas>
           </div>
         </article>
 
-        <article class="card">
-          <h3>Direção do vento</h3>
-          <p class="muted">Orientação demonstrativa</p>
-
+        <article class="card wind-card">
+          <div>
+            <h3>Direção do vento</h3>
+            <p>Orientação demonstrativa</p>
+          </div>
           <div class="compass">
             <span class="compass-label north">N</span>
             <span class="compass-label south">S</span>
             <span class="compass-label east">L</span>
             <span class="compass-label west">O</span>
-            <span class="compass-arrow">↗</span>
+            <span class="compass-arrow">➤</span>
           </div>
-
-          <div class="direction">Nordeste (NE)</div>
-          <p class="muted" style="text-align:center">
-            Direção ilustrativa
-          </p>
+          <div class="direction">Nordeste <span>NE</span></div>
+          <p class="wind-caption">Direção ilustrativa</p>
         </article>
-
       </div>
 
+      <div class="section-heading forecast-heading">
+        <div>
+          <h2>Previsão visual</h2>
+          <p>Exemplo de apresentação para futuras previsões</p>
+        </div>
+      </div>
+
+      <article class="card forecast-card">
+        <div class="forecast-item">
+          <span>Agora</span><strong>🌤️</strong><b>24°</b><small>58%</small>
+        </div>
+        <div class="forecast-item">
+          <span>15h</span><strong>☀️</strong><b>26°</b><small>48%</small>
+        </div>
+        <div class="forecast-item">
+          <span>16h</span><strong>⛅</strong><b>25°</b><small>52%</small>
+        </div>
+        <div class="forecast-item">
+          <span>17h</span><strong>🌥️</strong><b>23°</b><small>60%</small>
+        </div>
+        <div class="forecast-item">
+          <span>18h</span><strong>🌙</strong><b>21°</b><small>65%</small>
+        </div>
+      </article>
+
       <article class="card history">
-        <h3>Últimos registros</h3>
-        <p class="muted">Exemplo de histórico</p>
+        <div class="section-heading">
+          <div>
+            <h2>Últimos registros</h2>
+            <p>Exemplo de histórico da estação</p>
+          </div>
+        </div>
         <div class="table-wrap">
           <table>
             <thead>
@@ -140,29 +204,27 @@
               </tr>
             </thead>
             <tbody id="history-table">
-              <tr>
-                <td>14:00</td>
-                <td>24,5 °C</td>
-                <td>58%</td>
-                <td>12 km/h</td>
-              </tr>
+              <tr><td>14:00</td><td>24,5 °C</td><td>58%</td><td>12 km/h</td></tr>
             </tbody>
           </table>
         </div>
       </article>
-
     </section>
 
     <section id="graficos" class="page" hidden>
       <article class="card">
-        <h2>Gráficos meteorológicos</h2>
-        <p class="muted">Acompanhe as variações dos dados demonstrativos.</p>
-        <div class="chart-buttons" style="margin-top:20px">
+        <div class="section-heading">
+          <div>
+            <h2>Gráficos meteorológicos</h2>
+            <p>Acompanhe as variações dos dados demonstrativos.</p>
+          </div>
+        </div>
+        <div class="chart-buttons chart-buttons-large">
           <button class="active" data-chart="temp">Temperatura</button>
           <button data-chart="humidity">Umidade</button>
           <button data-chart="wind">Vento</button>
         </div>
-        <div class="chart-area">
+        <div class="chart-area chart-area-large">
           <canvas id="weather-chart-full"></canvas>
         </div>
       </article>
@@ -170,25 +232,19 @@
 
     <section id="historico" class="page" hidden>
       <article class="card">
-        <h2>Histórico de medições</h2>
-        <p class="muted">Registros de demonstração.</p>
-        <div class="table-wrap" style="margin-top:20px">
+        <div class="section-heading">
+          <div>
+            <h2>Histórico de medições</h2>
+            <p>Registros de demonstração.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
           <table>
             <thead>
-              <tr>
-                <th>Horário</th>
-                <th>Temperatura</th>
-                <th>Umidade</th>
-                <th>Vento</th>
-              </tr>
+              <tr><th>Horário</th><th>Temperatura</th><th>Umidade</th><th>Vento</th></tr>
             </thead>
             <tbody id="history-full">
-              <tr>
-                <td>14:00</td>
-                <td>24,5 °C</td>
-                <td>58%</td>
-                <td>12 km/h</td>
-              </tr>
+              <tr><td>14:00</td><td>24,5 °C</td><td>58%</td><td>12 km/h</td></tr>
             </tbody>
           </table>
         </div>
@@ -197,31 +253,30 @@
 
     <section id="alertas" class="page" hidden>
       <article class="card">
-        <h2>Central de alertas</h2>
-        <p class="muted">Área de avisos demonstrativos.</p>
-        <div class="alert-item">
-          <span>●</span> Sistema em modo demonstração.
+        <div class="section-heading">
+          <div>
+            <h2>Central de alertas</h2>
+            <p>Avisos e informações do sistema.</p>
+          </div>
         </div>
-        <div class="alert-item">
-          <span>●</span> Sensores ainda não conectados.
-        </div>
-        <div class="alert-item">
-          <span>●</span> Nenhum alerta meteorológico real.
-        </div>
+        <div class="alert-item">ℹ️ Sistema em modo demonstração.</div>
+        <div class="alert-item">🔌 Sensores ainda não conectados.</div>
+        <div class="alert-item">✓ Nenhum alerta meteorológico real.</div>
       </article>
     </section>
 
+    <footer class="footer">
+      METEO-UFCI-MG <span>•</span> Projeto de monitoramento meteorológico
+    </footer>
   </main>
 
   <nav class="mobile-nav">
-    <button data-page="inicio">⌂<br>Início</button>
-    <button data-page="graficos">▥<br>Gráficos</button>
-    <button data-page="historico">◷<br>Histórico</button>
-    <button data-page="alertas">♧<br>Alertas</button>
+    <button class="active" data-page="inicio">⌂<small>Início</small></button>
+    <button data-page="graficos">▥<small>Gráficos</small></button>
+    <button data-page="historico">◷<small>Histórico</small></button>
+    <button data-page="alertas">♧<small>Alertas</small></button>
   </nav>
-
 </div>
-
 <script src="script.js"></script>
 </body>
 </html>
