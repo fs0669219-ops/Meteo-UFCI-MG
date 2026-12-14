@@ -1,0 +1,108 @@
+index.html
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>METEO-CEFET</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#0b1220;color:#f1f5f9;
+ font-family:Arial,sans-serif;padding:20px
+}
+header{display:flex;align-items:center;gap:12px;margin-bottom:25px}
+.logo{font-size:32px}
+h1{font-size:22px;margin:0;color:#62c5ff}
+small{color:#94a3b8}
+.status{background:#26364b;padding:6px 10px;border-radius:20px;
+ font-size:11px;color:#62c5ff;margin-left:auto}
+h2{font-size:18px;margin-top:25px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{background:#172438;border:1px solid #293b54;
+ border-radius:15px;padding:17px}
+.label{color:#9fb0c5;font-size:13px}
+.value{font-size:29px;font-weight:bold;margin-top:10px}
+.unit{font-size:14px;color:#9fb0c5}
+.panel{background:#172438;padding:18px;border-radius:15px;
+ margin-top:15px;border:1px solid #293b54}
+button{background:#183b5c;color:#fff;border:0;padding:11px;
+ border-radius:9px;margin:4px;cursor:pointer}
+button.active{background:#168bd1}
+#chart{width:100%;height:150px}
+footer{text-align:center;color:#8293a8;font-size:12px;margin:25px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">🌦️</div>
+ <div>
+  <h1>METEO-CEFET</h1>
+  <small>Estação meteorológica escolar</small>
+ </div>
+ <span class="status">DEMONSTRAÇÃO</span>
+</header>
+
+<h2>Visão geral</h2>
+<div class="grid">
+ <div class="card">
+  <div class="label">🌡️ Temperatura</div>
+  <div class="value">24,5 <span class="unit">°C</span></div>
+ </div>
+ <div class="card">
+  <div class="label">💧 Umidade</div>
+  <div class="value">58 <span class="unit">%</span></div>
+ </div>
+ <div class="card">
+  <div class="label">🌡️ Pressão atmosférica</div>
+  <div class="value">920 <span class="unit">hPa</span></div>
+ </div>
+ <div class="card">
+  <div class="label">💨 Velocidade do vento</div>
+  <div class="value">12 <span class="unit">km/h</span></div>
+ </div>
+</div>
+
+<div class="panel">
+ <h2>📈 Histórico de vento</h2>
+ <small>Velocidade ilustrativa durante o dia</small>
+ <svg id="chart" viewBox="0 0 320 150" preserveAspectRatio="none">
+  <polyline points="0,110 64,80 128,95 192,45 256,65 320,25"
+   fill="none" stroke="#38bdf8" stroke-width="3"/>
+  <g fill="#38bdf8">
+   <circle cx="0" cy="110" r="4"/>
+   <circle cx="64" cy="80" r="4"/>
+   <circle cx="128" cy="95" r="4"/>
+   <circle cx="192" cy="45" r="4"/>
+   <circle cx="256" cy="65" r="4"/>
+   <circle cx="320" cy="25" r="4"/>
+  </g>
+ </svg>
+ <small>08h　09h　10h　11h　12h　13h</small>
+</div>
+
+<div class="grid">
+ <div class="panel">
+  <h2>🧭 Direção do vento</h2>
+  <div class="value">NE ↗</div>
+  <small>Nordeste · exemplo</small>
+ </div>
+ <div class="panel">
+  <h2>🔔 Alertas</h2>
+  <div class="value">0</div>
+  <small>Nenhum alerta demonstrativo</small>
+ </div>
+</div>
+
+<div class="panel">
+ <h2>📋 Histórico</h2>
+ <p>As medições reais aparecerão aqui quando conectarmos a estação.</p>
+</div>
+
+<footer>
+ METEO-CEFET · Projeto de meteorologia<br>
+ Dados fictícios para demonstração
+</footer>
+</body>
+</html>
