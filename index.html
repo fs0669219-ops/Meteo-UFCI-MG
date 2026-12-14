@@ -26,6 +26,7 @@
       <button data-page="graficos"><span>▥</span> Gráficos</button>
       <button data-page="historico"><span>◷</span> Histórico</button>
       <button data-page="alertas"><span>♧</span> Alertas</button>
+      <button data-page="mapa"><span>⌖</span> Mapa</button>
     </nav>
 
     <div class="sidebar-bottom">
@@ -211,6 +212,35 @@
       </article>
     </section>
 
+    <section id="mapa" class="page" hidden>
+  <article class="card map-card">
+    <div class="section-heading">
+      <div>
+        <h2>Localização da estação</h2>
+        <p>UFCI-MG — Campus Araxá</p>
+      </div>
+      <span class="live-label">📍 ARAXÁ - MG</span>
+    </div>
+
+    <div class="map-frame">
+      <iframe
+        title="Mapa do campus UFCI-MG em Araxá"
+        src="https://www.google.com/maps?q=CEFET-MG+Campus+Arax%C3%A1,+Avenida+Ministro+Olavo+Drummond,+25,+Arax%C3%A1+-+MG&output=embed"
+        loading="lazy"
+        allowfullscreen>
+      </iframe>
+    </div>
+
+    <div class="map-info">
+      <span>📍</span>
+      <div>
+        <strong>METEO-UFCI-MG</strong>
+        <p>Estação meteorológica — campus Araxá</p>
+        <small>Marcador no campus. Posição exata do sensor ainda será definida.</small>
+      </div>
+    </div>
+  </article>
+</section>
     <section id="graficos" class="page" hidden>
       <article class="card">
         <div class="section-heading">
@@ -275,6 +305,7 @@
     <button data-page="graficos">▥<small>Gráficos</small></button>
     <button data-page="historico">◷<small>Histórico</small></button>
     <button data-page="alertas">♧<small>Alertas</small></button>
+    <button data-page="mapa">⌖<small>Mapa</small></button>
   </nav>
 </div>
 <script src="script.js"></script>
