@@ -4,310 +4,197 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#081321">
-  <title>METEO-UFCI-MG | Estação Meteorológica</title>
+  <meta name="theme-color" content="#081525">
+  <title>METEO-UFCI-MG | Centro Meteorológico</title>
   <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body>
-<div class="app">
 
-  <aside class="sidebar">
-    <div class="brand">
-      <div class="brand-icon">🌦</div>
-      <div>
-        <h2>METEO<span>-UFCI-MG</span></h2>
-        <small>ESTAÇÃO METEOROLÓGICA</small>
+  <div class="app">
+
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon"><i data-lucide="cloud-sun"></i></div>
+        <div>
+          <h2>METEO<span>UFCI</span></h2>
+          <small>CENTRO METEOROLÓGICO</small>
+        </div>
       </div>
-    </div>
 
-    <div class="nav-label">MENU PRINCIPAL</div>
-    <nav class="nav">
-  <button class="active" data-page="inicio"><span>⌂</span> Visão geral</button>
-      <button data-page="graficos"><span>▥</span> Gráficos</button>
-      <button data-page="historico"><span>◷</span> Histórico</button>
-      <button data-page="alertas"><span>♧</span> Alertas</button>
-      <button data-page="mapa"><span>⌖</span> Mapa</button>
-    </nav>
-
-    <div class="sidebar-bottom">
       <div class="station-status">
         <span class="status-dot"></span>
+        <span>ESTAÇÃO EM DESENVOLVIMENTO</span>
+      </div>
+
+      <p class="menu-label">MONITORAMENTO</p>
+      <nav class="navigation">
+        <button class="nav-item active" data-page="inicio">
+          <i data-lucide="layout-dashboard"></i><span>Visão geral</span>
+        </button>
+        <button class="nav-item" data-page="tempo">
+          <i data-lucide="cloud-sun"></i><span>Tempo atual</span>
+        </button>
+        <button class="nav-item" data-page="graficos">
+          <i data-lucide="chart-no-axes-combined"></i><span>Gráficos</span>
+        </button>
+        <button class="nav-item" data-page="historico">
+          <i data-lucide="history"></i><span>Histórico</span>
+        </button>
+        <button class="nav-item" data-page="vento">
+          <i data-lucide="wind"></i><span>Vento</span>
+        </button>
+        <button class="nav-item" data-page="chuva">
+          <i data-lucide="cloud-rain"></i><span>Chuva</span>
+        </button>
+        <button class="nav-item" data-page="mapa">
+          <i data-lucide="map-pinned"></i><span>Mapa</span>
+        </button>
+      </nav>
+
+      <p class="menu-label">SISTEMA</p>
+      <nav class="navigation">
+        <button class="nav-item" data-page="alertas">
+          <i data-lucide="bell-ring"></i><span>Alertas</span>
+        </button>
+        <button class="nav-item" data-page="relatorios">
+          <i data-lucide="file-chart-column"></i><span>Relatórios</span>
+        </button>
+        <button class="nav-item" data-page="configuracoes">
+          <i data-lucide="settings"></i><span>Configurações</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span>METEO-UFCI-MG</span>
+        <small>Estação meteorológica · Araxá/MG</small>
+      </div>
+    </aside>
+
+    <main class="main">
+
+      <header class="topbar">
         <div>
-          <strong>Estação em preparação</strong>
-          <small>Sensores não conectados</small>
+          <p class="eyebrow">CENTRO DE MONITORAMENTO</p>
+          <h1 id="page-title">Visão geral</h1>
         </div>
-      </div>
-      <p>Projeto de monitoramento meteorológico</p>
-      <small>METEO-UFCI-MG · 2026</small>
-    </div>
-  </aside>
-
-  <main class="main">
-    <header class="topbar">
-      <div>
-        <div class="eyebrow">PAINEL METEOROLÓGICO</div>
-        <h1 id="page-title">Visão geral</h1>
-        <p>Acompanhe as condições meteorológicas da estação.</p>
-      </div>
-      <div class="demo"><span></span> MODO DEMONSTRAÇÃO</div>
-    </header>
-
-    <section id="inicio" class="page">
-
-      <div class="welcome-row">
-        <div>
-          <div class="eyebrow">RESUMO DO TEMPO</div>
-          <h2>Condições atuais</h2>
+        <div class="top-status">
+          <span class="status-dot"></span>
+          SISTEMA EM DESENVOLVIMENTO
         </div>
-        <div class="date-chip">📍 Área da estação · UFCI-MG</div>
-      </div>
+      </header>
 
-      <article class="weather-hero">
-        <div class="hero-content">
-          <div class="hero-tag"><span></span> CLIMA ILUSTRATIVO</div>
-          <p class="hero-location">Condição meteorológica</p>
-          <div class="hero-main">
-            <div class="hero-temp">24<span>°C</span></div>
-            <div class="hero-icon">🌤️</div>
+      <section class="page active" id="inicio">
+        <div class="welcome">
+          <div>
+            <p class="eyebrow">ESTAÇÃO METEOROLÓGICA · ARAxÁ, MINAS GERAIS</p>
+            <h2>Monitoramento atmosférico</h2>
+            <p>Acompanhe as condições meteorológicas da estação UFCI-MG.</p>
           </div>
-          <h3>Parcialmente nublado</h3>
-          <p class="hero-description">Um exemplo visual de como os dados da estação poderão aparecer.</p>
-          <div class="hero-details">
-            <div><span>↑</span> Máx. <strong>28°</strong></div>
-            <div><span>↓</span> Mín. <strong>18°</strong></div>
-            <div>💧 Umidade <strong>58%</strong></div>
-          </div>
+          <div class="weather-symbol"><i data-lucide="cloud-sun"></i></div>
         </div>
-        <div class="hero-decoration"></div>
-      </article>
 
-      <div class="section-heading">
-        <div>
-          <h2>Indicadores meteorológicos</h2>
-          <p>Valores de demonstração</p>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">PAINEL OPERACIONAL</p>
+            <h2>Indicadores meteorológicos</h2>
+          </div>
+          <span class="demo-label">DADOS DEMONSTRATIVOS</span>
         </div>
-        <span class="live-label"><i></i> SIMULAÇÃO</span>
-      </div>
 
-      <div class="metrics">
-        <article class="card metric-card">
-          <div class="metric-top">
-            <span class="metric-label">Temperatura</span>
-            <span class="metric-icon blue">🌡</span>
-          </div>
-          <div class="metric-value">24,5<span>°C</span></div>
-          <div class="metric-note">Temperatura do ar</div>
-        </article>
+        <div class="metrics">
+          <article class="metric-card">
+            <div class="metric-top"><span>Temperatura</span><i data-lucide="thermometer"></i></div>
+            <strong>-- °C</strong>
+            <small>Aguardando sensor</small>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span>Umidade</span><i data-lucide="droplets"></i></div>
+            <strong>-- %</strong>
+            <small>Aguardando sensor</small>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span>Pressão atmosférica</span><i data-lucide="gauge"></i></div>
+            <strong>-- hPa</strong>
+            <small>Aguardando sensor</small>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span>Velocidade do vento</span><i data-lucide="wind"></i></div>
+            <strong>-- km/h</strong>
+            <small>Aguardando sensor</small>
+          </article>
+        </div>
 
-        <article class="card metric-card">
-          <div class="metric-top">
-            <span class="metric-label">Umidade do ar</span>
-            <span class="metric-icon cyan">💧</span>
-          </div>
-          <div class="metric-value">58<span>%</span></div>
-          <div class="metric-note">Umidade relativa</div>
-        </article>
+        <div class="content-grid">
+          <article class="panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">ESTAÇÃO</p>
+                <h3>Identificação operacional</h3>
+              </div>
+              <i data-lucide="radio-tower"></i>
+            </div>
+            <div class="station-info">
+              <div><span>Nome</span><strong>METEO-UFCI-MG</strong></div>
+              <div><span>Localização</span><strong>Araxá – MG</strong></div>
+              <div><span>Controlador</span><strong>ESP32 (planejado)</strong></div>
+              <div><span>Conexão</span><strong>Aguardando instalação</strong></div>
+            </div>
+          </article>
 
-        <article class="card metric-card">
-          <div class="metric-top">
-            <span class="metric-label">Pressão atmosférica</span>
-            <span class="metric-icon purple">◉</span>
-          </div>
-          <div class="metric-value">920<span>hPa</span></div>
-          <div class="metric-note">Pressão do ambiente</div>
-        </article>
+          <article class="panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">SISTEMA</p>
+                <h3>Estado da estação</h3>
+              </div>
+              <i data-lucide="activity"></i>
+            </div>
+            <div class="system-state">
+              <span class="state-icon"><i data-lucide="clock"></i></span>
+              <div>
+                <strong>Preparação da estação</strong>
+                <p>Os sensores ainda não estão conectados.</p>
+              </div>
+            </div>
+          </article>
+        </div>
 
-        <article class="card metric-card">
-          <div class="metric-top">
-            <span class="metric-label">Velocidade do vento</span>
-            <span class="metric-icon orange">💨</span>
-          </div>
-          <div class="metric-value">12<span>km/h</span></div>
-          <div class="metric-note">Velocidade ilustrativa</div>
-        </article>
-      </div>
-
-      <div class="content-grid">
-        <article class="card chart-card">
-          <div class="chart-header">
+        <article class="panel chart-placeholder">
+          <div class="panel-heading">
             <div>
-              <h3>Variação meteorológica</h3>
-              <p>Histórico ilustrativo das medições</p>
+              <p class="eyebrow">ANÁLISE ATMOSFÉRICA</p>
+              <h3>Monitoramento de temperatura</h3>
             </div>
-            <div class="chart-buttons">
-              <button class="active" data-chart="temp">Temp.</button>
-              <button data-chart="humidity">Umidade</button>
-              <button data-chart="wind">Vento</button>
-            </div>
+            <i data-lucide="chart-line"></i>
           </div>
-          <div class="chart-area">
-            <canvas id="weather-chart"></canvas>
+          <div class="empty-chart">
+            <i data-lucide="chart-no-axes-combined"></i>
+            <strong>Aguardando dados meteorológicos</strong>
+            <p>O gráfico será preenchido quando os sensores forem instalados.</p>
           </div>
         </article>
+      </section>
 
-        <article class="card wind-card">
-          <div>
-            <h3>Direção do vento</h3>
-            <p>Orientação demonstrativa</p>
-          </div>
-          <div class="compass">
-            <span class="compass-label north">N</span>
-            <span class="compass-label south">S</span>
-            <span class="compass-label east">L</span>
-            <span class="compass-label west">O</span>
-            <span class="compass-arrow">➤</span>
-          </div>
-          <div class="direction">Nordeste <span>NE</span></div>
-          <p class="wind-caption">Direção ilustrativa</p>
-        </article>
-      </div>
+      <section class="page" id="tempo"><div class="empty-page"><i data-lucide="cloud-sun"></i><h2>Tempo atual</h2><p>Área de monitoramento meteorológico.</p></div></section>
+      <section class="page" id="graficos"><div class="empty-page"><i data-lucide="chart-no-axes-combined"></i><h2>Gráficos</h2><p>Área de análise dos dados meteorológicos.</p></div></section>
+      <section class="page" id="historico"><div class="empty-page"><i data-lucide="history"></i><h2>Histórico</h2><p>Área de registros da estação.</p></div></section>
+      <section class="page" id="vento"><div class="empty-page"><i data-lucide="wind"></i><h2>Vento</h2><p>Área de análise de velocidade e direção do vento.</p></div></section>
+      <section class="page" id="chuva"><div class="empty-page"><i data-lucide="cloud-rain"></i><h2>Chuva</h2><p>Área de monitoramento de precipitação.</p></div></section>
+      <section class="page" id="mapa"><div class="empty-page"><i data-lucide="map-pinned"></i><h2>Mapa da estação</h2><p>Localização da estação meteorológica em Araxá/MG.</p></div></section>
+      <section class="page" id="alertas"><div class="empty-page"><i data-lucide="bell-ring"></i><h2>Alertas</h2><p>Área de avisos meteorológicos.</p></div></section>
+      <section class="page" id="relatorios"><div class="empty-page"><i data-lucide="file-chart-column"></i><h2>Relatórios</h2><p>Área de relatórios meteorológicos.</p></div></section>
+      <section class="page" id="configuracoes"><div class="empty-page"><i data-lucide="settings"></i><h2>Configurações</h2><p>Configurações da estação e do sistema.</p></div></section>
 
-      <div class="section-heading forecast-heading">
-        <div>
-          <h2>Previsão visual</h2>
-          <p>Exemplo de apresentação para futuras previsões</p>
-        </div>
-      </div>
+      <footer class="footer">
+        METEO-UFCI-MG · Sistema de monitoramento meteorológico · Araxá/MG
+      </footer>
+    </main>
+  </div>
 
-      <article class="card forecast-card">
-        <div class="forecast-item">
-          <span>Agora</span><strong>🌤️</strong><b>24°</b><small>58%</small>
-        </div>
-        <div class="forecast-item">
-          <span>15h</span><strong>☀️</strong><b>26°</b><small>48%</small>
-        </div>
-        <div class="forecast-item">
-          <span>16h</span><strong>⛅</strong><b>25°</b><small>52%</small>
-        </div>
-        <div class="forecast-item">
-          <span>17h</span><strong>🌥️</strong><b>23°</b><small>60%</small>
-        </div>
-        <div class="forecast-item">
-          <span>18h</span><strong>🌙</strong><b>21°</b><small>65%</small>
-        </div>
-      </article>
-
-      <article class="card history">
-        <div class="section-heading">
-          <div>
-            <h2>Últimos registros</h2>
-            <p>Exemplo de histórico da estação</p>
-          </div>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Horário</th>
-                <th>Temperatura</th>
-                <th>Umidade</th>
-                <th>Vento</th>
-              </tr>
-            </thead>
-            <tbody id="history-table">
-              <tr><td>14:00</td><td>24,5 °C</td><td>58%</td><td>12 km/h</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </article>
-    </section>
-
-    <section id="mapa" class="page" hidden>
-  <article class="card map-card">
-    <div class="section-heading">
-      <div>
-        <h2>Localização da estação</h2>
-        <p>UFCI-MG — Campus Araxá</p>
-      </div>
-      <span class="live-label">📍 ARAXÁ - MG</span>
-    </div>
-
-    <div class="map-frame">
-      <iframe
-        title="Mapa do campus UFCI-MG em Araxá"
-        src="https://www.google.com/maps?q=CEFET-MG+Campus+Arax%C3%A1,+Avenida+Ministro+Olavo+Drummond,+25,+Arax%C3%A1+-+MG&output=embed"
-        loading="lazy"
-        allowfullscreen>
-      </iframe>
-    </div>
-
-    <div class="map-info">
-      <span>📍</span>
-      <div>
-        <strong>METEO-UFCI-MG</strong>
-        <p>Estação meteorológica — campus Araxá</p>
-        <small>Marcador no campus. Posição exata do sensor ainda será definida.</small>
-      </div>
-    </div>
-  </article>
-</section>
-    <section id="graficos" class="page" hidden>
-      <article class="card">
-        <div class="section-heading">
-          <div>
-            <h2>Gráficos meteorológicos</h2>
-            <p>Acompanhe as variações dos dados demonstrativos.</p>
-          </div>
-        </div>
-        <div class="chart-buttons chart-buttons-large">
-          <button class="active" data-chart="temp">Temperatura</button>
-          <button data-chart="humidity">Umidade</button>
-          <button data-chart="wind">Vento</button>
-        </div>
-        <div class="chart-area chart-area-large">
-          <canvas id="weather-chart-full"></canvas>
-        </div>
-      </article>
-    </section>
-
-    <section id="historico" class="page" hidden>
-      <article class="card">
-        <div class="section-heading">
-          <div>
-            <h2>Histórico de medições</h2>
-            <p>Registros de demonstração.</p>
-          </div>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>Horário</th><th>Temperatura</th><th>Umidade</th><th>Vento</th></tr>
-            </thead>
-            <tbody id="history-full">
-              <tr><td>14:00</td><td>24,5 °C</td><td>58%</td><td>12 km/h</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </article>
-    </section>
-
-    <section id="alertas" class="page" hidden>
-      <article class="card">
-        <div class="section-heading">
-          <div>
-            <h2>Central de alertas</h2>
-            <p>Avisos e informações do sistema.</p>
-          </div>
-        </div>
-        <div class="alert-item">ℹ️ Sistema em modo demonstração.</div>
-        <div class="alert-item">🔌 Sensores ainda não conectados.</div>
-        <div class="alert-item">✓ Nenhum alerta meteorológico real.</div>
-      </article>
-    </section>
-
-    <footer class="footer">
-      METEO-UFCI-MG <span>•</span> Projeto de monitoramento meteorológico
-    </footer>
-  </main>
-
-  <nav class="mobile-nav">
-    <button class="active" data-page="inicio">⌂<small>Início</small></button>
-    <button data-page="graficos">▥<small>Gráficos</small></button>
-    <button data-page="historico">◷<small>Histórico</small></button>
-    <button data-page="alertas">♧<small>Alertas</small></button>
-    <button data-page="mapa">⌖<small>Mapa</small></button>
-  </nav>
-</div>
-<script src="script.js"></script>
+  <script src="script.js"></script>
+  <script>
+    lucide.createIcons();
+  </script>
 </body>
 </html>
