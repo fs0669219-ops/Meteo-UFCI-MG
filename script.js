@@ -1,23 +1,22 @@
 
-// METEO-UFCI-MG
-// Sistema de navegação do centro meteorológico
-
 document.addEventListener("DOMContentLoaded", () => {
   const buttons = document.querySelectorAll(".nav-item");
   const pages = document.querySelectorAll(".page");
   const pageTitle = document.getElementById("page-title");
+  const clock = document.getElementById("clock");
 
   const titles = {
-    inicio: "Visão geral",
-    tempo: "Tempo atual",
-    graficos: "Gráficos",
-    historico: "Histórico",
-    vento: "Monitoramento do vento",
-    chuva: "Monitoramento da chuva",
-    mapa: "Mapa da estação",
-    alertas: "Alertas meteorológicos",
-    relatorios: "Relatórios",
-    configuracoes: "Configurações"
+    inicio: "VISÃO GERAL",
+    tempo: "CONDIÇÕES ATUAIS",
+    graficos: "ANÁLISE GRÁFICA",
+    historico: "BANCO DE DADOS",
+    vento: "MONITORAMENTO DO VENTO",
+    chuva: "PLUVIOMETRIA",
+    mapa: "MAPA OPERACIONAL",
+    alertas: "CENTRAL DE ALERTAS",
+    relatorios: "RELATÓRIOS",
+    estacao: "ESTAÇÃO FÍSICA",
+    configuracoes: "CONFIGURAÇÕES"
   };
 
   function openPage(pageId) {
@@ -27,13 +26,8 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    pages.forEach(page => {
-      page.classList.remove("active");
-    });
-
-    buttons.forEach(button => {
-      button.classList.remove("active");
-    });
+    pages.forEach(page => page.classList.remove("active"));
+    buttons.forEach(button => button.classList.remove("active"));
 
     targetPage.classList.add("active");
 
@@ -57,15 +51,26 @@ document.addEventListener("DOMContentLoaded", () => {
 
   buttons.forEach(button => {
     button.addEventListener("click", () => {
-      const pageId = button.dataset.page;
-      openPage(pageId);
+      openPage(button.dataset.page);
     });
   });
 
-  // Inicia sempre na visão geral
+  function updateClock() {
+    if (!clock) return;
+
+    const now = new Date();
+
+    clock.textContent = now.toLocaleTimeString("pt-BR", {
+      timeZone: "America/Sao_Paulo",
+      hour12: false
+    });
+  }
+
+  updateClock();
+  setInterval(updateClock, 1000);
+
   openPage("inicio");
 
-  // Atualiza os ícones Lucide, caso a biblioteca esteja disponível
   if (window.lucide) {
     window.lucide.createIcons();
   }
